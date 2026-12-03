@@ -1,0 +1,9 @@
+export type Adj = { brightness: number; contrast: number; saturation: number; exposure: number; temperature: number; tint: number; sharpness: number; blur: number; highlights: number; shadows: number; vignette: number }
+export type Frame = { type: 'plain' | 'polaroid' | 'round' | 'circle' | 'film' | 'stamp'; border: number; color: string; radius: number; shadow: number }
+export type SlotItem = { kind: 'slot'; id: string; cx: number; cy: number; w: number; h: number; a: number; photoId: string | null; zoom: number; px: number; py: number; flipH: boolean; flipV: boolean; fit: boolean; filter: string; adj: Adj; frame: Frame; opacity: number }
+export type TextItem = { kind: 'text'; id: string; cx: number; cy: number; w: number; a: number; text: string; font: string; size: number; color: string; align: 'left' | 'center' | 'right'; spacing: number; lineH: number; opacity: number; bold: boolean; italic: boolean; underline: boolean; bg: string; shadow: boolean }
+export type StickerItem = { kind: 'sticker'; id: string; cx: number; cy: number; size: number; a: number; svg: string; flipX: boolean; flipY: boolean; opacity: number; name: string }
+export type Item = SlotItem | TextItem | StickerItem
+export type Bg = { type: 'solid' | 'gradient' | 'texture' | 'image' | 'transparent'; c1: string; c2: string; angle: number; kind?: string; src?: string }
+export type LayoutState = { id: string; n: number; gap: number; seed: number; region: [number, number, number, number] }
+export type Model = { v: 1; w: number; h: number; bg: Bg; layout: LayoutState; items: Item[]; templateId: string }
